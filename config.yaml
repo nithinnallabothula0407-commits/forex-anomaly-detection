@@ -1,0 +1,49 @@
+system:
+  zmq_pub_port: 5555
+  zmq_sub_port: 5555
+  log_level: "INFO"
+  polling_interval_sec: 1.0
+
+mt5:
+  account: 5047957515
+  password: "!dDaR1Wq"
+  server: "MetaQuotes-Demo"
+  max_retries: 3
+  timeout: 60000
+
+risk_management:
+  global_stop_loss_pct: 0.02
+  global_take_profit_pct: 0.05
+  max_open_trades_per_strategy: 1
+  slippage_points: 10
+  magic_number_base: 10000
+
+strategies:
+  pairs_trading:
+    enabled: true
+    symbol_1: "EURUSD"
+    symbol_2: "GBPUSD"
+    timeframe: "M15"
+    z_score_lookback: 384          # Adjusted: Represents approx. 4 trading days (96 periods/day * 4)
+    entry_z_score_threshold: 2.5   # Adjusted: Wait for a more extreme, statistically significant divergence
+    exit_z_score_threshold: 0.0    # Kept: Reversion to the mean
+    stop_loss_points: 400          # Adjusted: 40 pips gives the trade room to survive typical London/NY overlaps
+    take_profit_points: 600        # Adjusted: 60 pips (1:1.5 Risk/Reward ratio is more realistic for stat-arb)
+    lot_size: 0.1
+
+  trend_following:
+    enabled: true
+    symbol: "XAUUSD"
+    timeframe: "H1"
+    fast_ema_period: 20           # Adjusted: 20-period provides a smoother short-term baseline
+    slow_ema_period: 50           # Adjusted: 50-period ensures you are only trading true structural momentum
+    stop_loss_points: 1500        # Adjusted: $15.00 move. Keeps you out of the 1-hour ATR noise
+    take_profit_points: 4500      # Adjusted: $45.00 move. (1:3 Risk/Reward). Let the winners run.
+    lot_size: 0.05
+
+ui:
+  window_title: "Quantitative Trading Bus - PyQt6"
+  window_width: 1400
+  window_height: 900
+  update_rate_ms: 100
+  oscillator_buffer_size: 500
