@@ -1,7 +1,7 @@
 # ⚡ Nexus Quant Engine: High-Frequency Multi-Process Algorithmic Trading System
 
 [![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg?style=flat-square)](#)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](#)
+
 [![Powered By: Google Antigravity](https://img.shields.io/badge/Orchestrated_By-Google_Antigravity-8A2BE2?style=flat-square)](#)
 
 A low-latency algorithmic trading system integrated with MetaTrader 5 that executes vectorized quantitative strategies in real-time. By leveraging a multi-process architecture to bypass the Python GIL and ZeroMQ for non-blocking message passing, this engine guarantees high-throughput performance and rigorous risk-management for quantitative economic models.
